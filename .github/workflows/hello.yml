@@ -1,0 +1,21 @@
+name: 첫 워크플로              # Actions 탭에 보이는 이름
+
+on:                           # 언제 실행할까?
+  push:                       # 코드가 올라왔을 때
+  workflow_dispatch:          # 버튼을 눌렀을 때
+
+permissions:
+  contents: read              # 저장소 읽기 권한만 준다
+
+jobs:                         # 무엇을 할까?
+  hello:                      # 잡 이름 (자유롭게 정함)
+    runs-on: ubuntu-latest    # 어떤 컴퓨터에서?
+    steps:
+      - name: 인사하기
+        run: echo "안녕하세요, GitHub Actions!"
+
+      - name: 실행 정보 출력하기
+        run: |
+          echo "실행한 사람: $GITHUB_ACTOR"
+          echo "저장소: $GITHUB_REPOSITORY"
+          date
